@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Is the Law of Buoyancy Achieved? — Interactive Explorable</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>How Is the Law of Buoyancy Achieved?</h1>
+      <p>Play with mass, volume, and liquid density to discover why things float or sink.</p>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <canvas id="simCanvas" width="560" height="380"></canvas>
+        <div class="status-bar">
+          <div id="stateText">State: Calculating...</div>
+          <div id="displacedText" class="muted">Displaced water: 0.0 L</div>
+        </div>
+      </div>
+
+      <div class="panel controls-panel">
+        <h2>Controls</h2>
+        <div class="presets">
+          <button type="button" onclick="applyPreset('wood')">Wood in Water</button>
+          <button type="button" onclick="applyPreset('stone')">Stone in Water</button>
+          <button type="button" onclick="applyPreset('deadSea')">Dead Sea</button>
+        </div>
+
+        <div class="control">
+          <label for="massInput">
+            <span>Object Mass (kg)</span>
+            <span class="val" id="massVal">4.0</span>
+          </label>
+          <input type="range" id="massInput" min="1" max="15" step="0.5" value="4" />
+        </div>
+
+        <div class="control">
+          <label for="volInput">
+            <span>Object Volume (L)</span>
+            <span class="val" id="volVal">6.0</span>
+          </label>
+          <input type="range" id="volInput" min="2" max="15" step="0.5" value="6" />
+        </div>
+
+        <div class="control">
+          <label for="liqInput">
+            <span>Liquid Density (kg/L)</span>
+            <span class="val" id="liqVal">1.00</span>
+          </label>
+          <input type="range" id="liqInput" min="0.6" max="1.6" step="0.05" value="1.0" />
+        </div>
+
+        <button type="button" class="reset-btn" onclick="dropFromTop()">Drop Object Again</button>
+      </div>
+    </section>
+
+   
+    <section class="panel law-panel">
+      <h2>Live Physics Breakdown</h2>
+      <p class="muted">Watch how the numbers change in real time as you adjust the sliders.</p>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <span class="formula-title">1. Object Density ($\rho_{\text{obj}}$)</span>
+          <div class="formula-eq">Mass ÷ Volume</div>
+          <div class="formula-live" id="objDensityLive">4.0 ÷ 6.0 = 0.67 kg/L</div>
+        </div>
+
+        <div class="formula-card">
+          <span class="formula-title">2. Weight Force ($W$)</span>
+          <div class="formula-eq">Mass × Gravity (9.8 m/s²)</div>
+          <div class="formula-live" id="weightLive">4.0 × 9.8 = 39.2 N</div>
+        </div>
+
+        <div class="formula-card">
+          <span class="formula-title">3. Buoyant Force ($F_b$)</span>
+          <div class="formula-eq">Liquid Density × Displaced Vol × 9.8</div>
+          <div class="formula-live" id="buoyancyLive">Calculating...</div>
+        </div>
+      </div>
+
+      <div class="insight-box" id="insightBox">
+        <strong>Why is this happening?</strong>
+        <span id="insightText">Loading explanation...</span>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Challenge -->
+    <section class="challenge-box">
+      <h2>Explorer Challenge: Make the Heavy Block Float!</h2>
+      <p>
+        Set the mass to <strong>8.0 kg</strong> (it starts sinking). Without changing the mass,
+        make it float by either increasing its <strong>volume</strong> or raising the
+        <strong>liquid density</strong>.
+      </p>
+      <div class="challenge-actions">
+        <button type="button" class="primary" onclick="startChallenge()">Start Challenge</button>
+        <button type="button" onclick="checkChallenge()">Check My Solution</button>
+      </div>
+      <div class="challenge-msg" id="challengeMsg"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
