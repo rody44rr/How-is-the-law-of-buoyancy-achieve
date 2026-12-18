@@ -32,16 +32,7 @@ An object's behavior is determined by comparing its density ($\rho_{\text{obj}}$
 
 ## Getting Started
 
-To run or modify this project locally:
-
-```bash
-# Clone the repository
-git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
-
-# Navigate to the project directory
-cd <your-repo-name>
-
-# Install dependencies (if using a bundler/framework)
+r/framework)
 npm install
 
 # Start the development server
